@@ -1,0 +1,1817 @@
+{
+  "id": "6e5d96b7-1687-4e3d-8559-6c3e5468c193",
+  "revision": 0,
+  "last_node_id": 28,
+  "last_link_id": 51,
+  "nodes": [
+    {
+      "id": 9,
+      "type": "SaveImage",
+      "pos": [
+        1150,
+        380
+      ],
+      "size": [
+        560,
+        540
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 30
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0",
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "minimax_h3_image_t2i"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "minimax_h3_image_t2i"
+      }
+    },
+    {
+      "id": 14,
+      "type": "ResolutionSelector",
+      "pos": [
+        370,
+        670
+      ],
+      "size": [
+        270,
+        150
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "showAdvanced": true,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            41
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            42
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ResolutionSelector",
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0"
+      },
+      "widgets_values": [
+        "1:1 (Square)",
+        16,
+        32
+      ],
+      "widgets_values_named": {
+        "aspect_ratio": "1:1 (Square)",
+        "megapixels": 16,
+        "multiple": 32
+      }
+    },
+    {
+      "id": 23,
+      "type": "b350fbfc-0ff8-4af1-8d09-09f50d84fcaa",
+      "pos": [
+        695.6517237111723,
+        378.1161240363921
+      ],
+      "size": [
+        420,
+        540
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "prompt",
+          "name": "replace",
+          "type": "STRING",
+          "widget": {
+            "name": "replace"
+          },
+          "link": null
+        },
+        {
+          "label": "enable_PE",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": null
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 41
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 42
+        },
+        {
+          "label": "sampler",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "label": "PE_model",
+          "name": "clip_name_1",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name_1"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            30
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0",
+        "previewExposures": [
+          {
+            "name": "$$canvas-image-preview",
+            "sourceNodeId": "7",
+            "sourcePreviewName": "$$canvas-image-preview"
+          }
+        ]
+      },
+      "widgets_values": [
+        "",
+        true,
+        325775280133767,
+        3104,
+        3104,
+        "euler",
+        "simple",
+        "minimax_h3_image_pruned_int8_convrot.safetensors",
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax_h3_image_vae_fp16.safetensors",
+        "qwen3.5_9b_w4a8_gptq.safetensors",
+        6
+      ],
+      "widgets_values_named": {
+        "replace": "",
+        "switch": true,
+        "seed": 325775280133767,
+        "width": 3104,
+        "height": 3104,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "unet_name": "minimax_h3_image_pruned_int8_convrot.safetensors",
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "vae_name": "minimax_h3_image_vae_fp16.safetensors",
+        "clip_name_1": "qwen3.5_9b_w4a8_gptq.safetensors",
+        "steps": 6
+      }
+    },
+    {
+      "id": 27,
+      "type": "MarkdownNote",
+      "pos": [
+        -300,
+        380
+      ],
+      "size": [
+        620,
+        720
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Note: size",
+      "properties": {},
+      "widgets_values": [
+        "MiniMax H3 Image is native at about 16 MP, so this workflow defaults to 16 MP (4096x4096 at 1:1). Effective range is about 4 MP to 20 MP: lower `megapixels` to 4 MP on a small GPU or for faster runs, going higher gains nothing.\n\n**Settings** - 6 steps, CFG 1.0, `euler` + `simple`, fixed by the CFG-distilled checkpoint. The negative is a `Conditioning Zero Out` and is never read. `switch` on the subgraph is **on**, so `Generate Text` (Qwen3.5 9B) rewrites your prompt first.\n\n## Recommended sizes (16MP)\n\n| Aspect ratio | Size (width x height) |\n| --- | --- |\n| 1:1 | 4096x4096 |\n| 4:3 / 3:4 | 4736x3552 / 3552x4736 |\n| 3:2 / 2:3 | 5024x3360 / 3360x5024 |\n| 16:9 / 9:16 | 5472x3072 / 3072x5472 |\n| 21:9 | 6272x2688 |"
+      ],
+      "widgets_values_named": {
+        "text": "MiniMax H3 Image is native at about 16 MP, so this workflow defaults to 16 MP (4096x4096 at 1:1). Effective range is about 4 MP to 20 MP: lower `megapixels` to 4 MP on a small GPU or for faster runs, going higher gains nothing.\n\n**Settings** - 6 steps, CFG 1.0, `euler` + `simple`, fixed by the CFG-distilled checkpoint. The negative is a `Conditioning Zero Out` and is never read. `switch` on the subgraph is **on**, so `Generate Text` (Qwen3.5 9B) rewrites your prompt first.\n\n## Recommended sizes (16MP)\n\n| Aspect ratio | Size (width x height) |\n| --- | --- |\n| 1:1 | 4096x4096 |\n| 4:3 / 3:4 | 4736x3552 / 3552x4736 |\n| 3:2 / 2:3 | 5024x3360 / 3360x5024 |\n| 16:9 / 9:16 | 5472x3072 / 3072x5472 |\n| 21:9 | 6272x2688 |"
+      },
+      "color": "#222",
+      "bgcolor": "#000"
+    },
+    {
+      "id": 28,
+      "type": "MarkdownNote",
+      "pos": [
+        -850,
+        380
+      ],
+      "size": [
+        490,
+        830
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Model Links",
+      "properties": {},
+      "widgets_values": [
+        "Guide: [Subgraph](https://docs.comfy.org/interface/features/subgraph)\n\n## Model Links\n\n- [Hugging Face:Comfy-Org/MiniMax-H3-Image](https://huggingface.co/Comfy-Org/MiniMax-H3-Image)\n- [Hugging Face:Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3)\n- [Hugging Face:Comfy-Org/Qwen3.5](https://huggingface.co/Comfy-Org/Qwen3.5)\n\n**diffusion_models**\n\n- [minimax_h3_image_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/main/diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors) (21 GB)\n\n**text_encoders**\n\n- [qwen3vl_32b_minimax_h3_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors) (25.28 GB)\n- [qwen3.5_9b_w4a8_gptq.safetensors](https://huggingface.co/Comfy-Org/Qwen3.5/resolve/main/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors) (6.84 GB)\n\n**vae**\n\n- [minimax_h3_image_vae_fp16.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/main/vae/minimax_h3_image_vae_fp16.safetensors) (1.17 GB)\n\n\n## Model Storage Location\n\n```\n📂 ComfyUI/\n├── 📂 models/\n│   ├── 📂 diffusion_models/\n│   │   └── minimax_h3_image_pruned_int8_convrot.safetensors\n│   ├── 📂 text_encoders/\n│   │   ├── qwen3vl_32b_minimax_h3_int8_convrot.safetensors\n│   │   └── qwen3.5_9b_w4a8_gptq.safetensors\n│   └── 📂 vae/\n│       └── minimax_h3_image_vae_fp16.safetensors\n```\n\n## Report Issue\n\nNote: Please update ComfyUI first ([guide](https://docs.comfy.org/installation/update_comfyui)) and prepare required models. Desktop/Cloud updates follow stable releases, so some nightly-supported models may not be available yet.\n\n- Cannot run / runtime errors: [ComfyUI/issues](https://github.com/comfyanonymous/ComfyUI/issues)\n- UI / frontend issues: [ComfyUI_frontend/issues](https://github.com/Comfy-Org/ComfyUI_frontend/issues)\n- Workflow issues: [workflow_templates/issues](https://github.com/Comfy-Org/workflow_templates/issues)\n"
+      ],
+      "widgets_values_named": {
+        "text": "Guide: [Subgraph](https://docs.comfy.org/interface/features/subgraph)\n\n## Model Links\n\n- [Hugging Face:Comfy-Org/MiniMax-H3-Image](https://huggingface.co/Comfy-Org/MiniMax-H3-Image)\n- [Hugging Face:Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3)\n- [Hugging Face:Comfy-Org/Qwen3.5](https://huggingface.co/Comfy-Org/Qwen3.5)\n\n**diffusion_models**\n\n- [minimax_h3_image_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/main/diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors) (21 GB)\n\n**text_encoders**\n\n- [qwen3vl_32b_minimax_h3_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors) (25.28 GB)\n- [qwen3.5_9b_w4a8_gptq.safetensors](https://huggingface.co/Comfy-Org/Qwen3.5/resolve/main/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors) (6.84 GB)\n\n**vae**\n\n- [minimax_h3_image_vae_fp16.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/main/vae/minimax_h3_image_vae_fp16.safetensors) (1.17 GB)\n\n\n## Model Storage Location\n\n```\n📂 ComfyUI/\n├── 📂 models/\n│   ├── 📂 diffusion_models/\n│   │   └── minimax_h3_image_pruned_int8_convrot.safetensors\n│   ├── 📂 text_encoders/\n│   │   ├── qwen3vl_32b_minimax_h3_int8_convrot.safetensors\n│   │   └── qwen3.5_9b_w4a8_gptq.safetensors\n│   └── 📂 vae/\n│       └── minimax_h3_image_vae_fp16.safetensors\n```\n\n## Report Issue\n\nNote: Please update ComfyUI first ([guide](https://docs.comfy.org/installation/update_comfyui)) and prepare required models. Desktop/Cloud updates follow stable releases, so some nightly-supported models may not be available yet.\n\n- Cannot run / runtime errors: [ComfyUI/issues](https://github.com/comfyanonymous/ComfyUI/issues)\n- UI / frontend issues: [ComfyUI_frontend/issues](https://github.com/Comfy-Org/ComfyUI_frontend/issues)\n- Workflow issues: [workflow_templates/issues](https://github.com/Comfy-Org/workflow_templates/issues)\n"
+      },
+      "color": "#222",
+      "bgcolor": "#000"
+    }
+  ],
+  "links": [
+    [
+      30,
+      23,
+      0,
+      9,
+      0,
+      "IMAGE"
+    ],
+    [
+      41,
+      14,
+      0,
+      23,
+      2,
+      "INT"
+    ],
+    [
+      42,
+      14,
+      1,
+      23,
+      3,
+      "INT"
+    ]
+  ],
+  "groups": [],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "b350fbfc-0ff8-4af1-8d09-09f50d84fcaa",
+        "version": 1,
+        "state": {
+          "lastGroupId": 5,
+          "lastNodeId": 28,
+          "lastLinkId": 51,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "Text to Image (MiniMax H3 Image)",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -1070,
+            190,
+            128,
+            288
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1790,
+            346,
+            128,
+            68
+          ]
+        },
+        "inputs": [
+          {
+            "id": "b730110f-585d-41f1-a944-5f717eb6cf8c",
+            "name": "replace",
+            "type": "STRING",
+            "linkIds": [
+              35
+            ],
+            "localized_name": "replace",
+            "label": "prompt",
+            "pos": [
+              -966,
+              214
+            ]
+          },
+          {
+            "id": "e4504140-2ae8-43b3-b697-4185af6d907b",
+            "name": "switch",
+            "type": "BOOLEAN",
+            "linkIds": [
+              40
+            ],
+            "label": "enable_PE",
+            "pos": [
+              -966,
+              234
+            ]
+          },
+          {
+            "id": "f20165be-0789-44a9-9a96-5eb2c103a600",
+            "name": "seed",
+            "type": "INT",
+            "linkIds": [
+              31
+            ],
+            "pos": [
+              -966,
+              254
+            ]
+          },
+          {
+            "id": "2f9019fa-1b1c-4786-910f-974f4a932272",
+            "name": "width",
+            "type": "INT",
+            "linkIds": [
+              36
+            ],
+            "pos": [
+              -966,
+              274
+            ]
+          },
+          {
+            "id": "6f2f5ca3-02ec-4706-bc9f-e91ac531bf00",
+            "name": "height",
+            "type": "INT",
+            "linkIds": [
+              37
+            ],
+            "pos": [
+              -966,
+              294
+            ]
+          },
+          {
+            "id": "ce7a2e77-e0c5-456a-8902-658228f6e9ca",
+            "name": "sampler_name",
+            "type": "COMBO",
+            "linkIds": [
+              38
+            ],
+            "label": "sampler",
+            "pos": [
+              -966,
+              314
+            ]
+          },
+          {
+            "id": "8f2e7783-4feb-4657-8ab9-390f19094d5a",
+            "name": "scheduler",
+            "type": "COMBO",
+            "linkIds": [
+              39
+            ],
+            "pos": [
+              -966,
+              334
+            ]
+          },
+          {
+            "id": "b723c7f8-0381-4f4c-812d-c37b3bfd5abb",
+            "name": "unet_name",
+            "type": "COMBO",
+            "linkIds": [
+              51
+            ],
+            "pos": [
+              -966,
+              354
+            ]
+          },
+          {
+            "id": "eb3025ec-fd65-4f5e-b92a-1c747d8d8fdc",
+            "name": "clip_name",
+            "type": "COMBO",
+            "linkIds": [
+              44
+            ],
+            "pos": [
+              -966,
+              374
+            ]
+          },
+          {
+            "id": "7d162c4f-e430-42a5-9b94-9daf5d27e68e",
+            "name": "vae_name",
+            "type": "COMBO",
+            "linkIds": [
+              45
+            ],
+            "pos": [
+              -966,
+              394
+            ]
+          },
+          {
+            "id": "d074d284-c8ea-4c0b-b7c0-ea7ab5e1e273",
+            "name": "clip_name_1",
+            "type": "COMBO",
+            "linkIds": [
+              50
+            ],
+            "label": "PE_model",
+            "pos": [
+              -966,
+              414
+            ]
+          },
+          {
+            "id": "7d524a6e-11b4-414c-85ce-8c213a47f212",
+            "name": "steps",
+            "type": "INT",
+            "linkIds": [
+              49
+            ],
+            "pos": [
+              -966,
+              434
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "1540fbe2-fc77-40f8-8aac-348935c0bc12",
+            "name": "IMAGE",
+            "type": "IMAGE",
+            "linkIds": [
+              11
+            ],
+            "localized_name": "IMAGE",
+            "pos": [
+              1814,
+              370
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 1,
+            "type": "UNETLoader",
+            "pos": [
+              -180,
+              -250
+            ],
+            "size": [
+              590,
+              90
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "unet_name",
+                "name": "unet_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "unet_name"
+                },
+                "link": 51
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "MODEL",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  5
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "UNETLoader",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0",
+              "models": [
+                {
+                  "name": "minimax_h3_image_pruned_int8_convrot.safetensors",
+                  "url": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/main/diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors",
+                  "directory": "diffusion_models"
+                }
+              ]
+            },
+            "widgets_values": [
+              "minimax_h3_image_pruned_int8_convrot.safetensors",
+              "default"
+            ],
+            "widgets_values_named": {
+              "unet_name": "minimax_h3_image_pruned_int8_convrot.safetensors",
+              "weight_dtype": "default"
+            }
+          },
+          {
+            "id": 2,
+            "type": "CLIPLoader",
+            "pos": [
+              -180,
+              -80
+            ],
+            "size": [
+              590,
+              120
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "clip_name",
+                "name": "clip_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "clip_name"
+                },
+                "link": 44
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CLIP",
+                "name": "CLIP",
+                "type": "CLIP",
+                "links": [
+                  1
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CLIPLoader",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0",
+              "models": [
+                {
+                  "name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+                  "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+                  "directory": "text_encoders"
+                }
+              ]
+            },
+            "widgets_values": [
+              "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+              "minimax",
+              "default"
+            ],
+            "widgets_values_named": {
+              "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+              "type": "minimax",
+              "device": "default"
+            }
+          },
+          {
+            "id": 3,
+            "type": "VAELoader",
+            "pos": [
+              -180,
+              110
+            ],
+            "size": [
+              590,
+              70
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "vae_name",
+                "name": "vae_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "vae_name"
+                },
+                "link": 45
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "VAE",
+                "name": "VAE",
+                "type": "VAE",
+                "links": [
+                  2,
+                  10
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "VAELoader",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0",
+              "models": [
+                {
+                  "name": "minimax_h3_image_vae_fp16.safetensors",
+                  "url": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/main/vae/minimax_h3_image_vae_fp16.safetensors",
+                  "directory": "vae"
+                }
+              ]
+            },
+            "widgets_values": [
+              "minimax_h3_image_vae_fp16.safetensors"
+            ],
+            "widgets_values_named": {
+              "vae_name": "minimax_h3_image_vae_fp16.safetensors"
+            }
+          },
+          {
+            "id": 5,
+            "type": "MiniMaxH3ImageConditioning",
+            "pos": [
+              540,
+              -260
+            ],
+            "size": [
+              440,
+              400
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 1
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "shape": 7,
+                "type": "VAE",
+                "link": 2
+              },
+              {
+                "localized_name": "image_0",
+                "name": "images.image_0",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": null
+              },
+              {
+                "localized_name": "prompt",
+                "name": "prompt",
+                "type": "STRING",
+                "widget": {
+                  "name": "prompt"
+                },
+                "link": 28
+              },
+              {
+                "localized_name": "width",
+                "name": "width",
+                "type": "INT",
+                "widget": {
+                  "name": "width"
+                },
+                "link": 36
+              },
+              {
+                "localized_name": "height",
+                "name": "height",
+                "type": "INT",
+                "widget": {
+                  "name": "height"
+                },
+                "link": 37
+              },
+              {
+                "localized_name": "image_1",
+                "name": "images.image_1",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "positive",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "links": [
+                  4,
+                  6
+                ]
+              },
+              {
+                "localized_name": "LATENT",
+                "name": "LATENT",
+                "type": "LATENT",
+                "links": [
+                  8
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "MiniMaxH3ImageConditioning",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              "",
+              3104,
+              3104
+            ],
+            "widgets_values_named": {
+              "prompt": "",
+              "width": 3104,
+              "height": 3104
+            }
+          },
+          {
+            "id": 6,
+            "type": "ConditioningZeroOut",
+            "pos": [
+              610,
+              210
+            ],
+            "size": [
+              300,
+              50
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "conditioning",
+                "name": "conditioning",
+                "type": "CONDITIONING",
+                "link": 4
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CONDITIONING",
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ConditioningZeroOut",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            }
+          },
+          {
+            "id": 15,
+            "type": "TextGenerateV2",
+            "pos": [
+              460,
+              380
+            ],
+            "size": [
+              400,
+              460
+            ],
+            "flags": {},
+            "order": 9,
+            "mode": 0,
+            "showAdvanced": false,
+            "inputs": [
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 15
+              },
+              {
+                "localized_name": "image1",
+                "name": "images.image1",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": null
+              },
+              {
+                "localized_name": "video1",
+                "name": "videos.video1",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": null
+              },
+              {
+                "localized_name": "audio1",
+                "name": "audios.audio1",
+                "shape": 7,
+                "type": "AUDIO",
+                "link": null
+              },
+              {
+                "localized_name": "system_prompt",
+                "name": "system_prompt",
+                "shape": 7,
+                "type": "STRING",
+                "link": 16
+              },
+              {
+                "localized_name": "prompt",
+                "name": "prompt",
+                "type": "STRING",
+                "widget": {
+                  "name": "prompt"
+                },
+                "link": 20
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "generated_text",
+                "name": "generated_text",
+                "type": "STRING",
+                "links": [
+                  47
+                ]
+              },
+              {
+                "localized_name": "thinking",
+                "name": "thinking",
+                "type": "STRING",
+                "links": null
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "TextGenerateV2",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              "",
+              8192,
+              "on",
+              1,
+              20,
+              0.95,
+              0,
+              1,
+              0,
+              0,
+              true,
+              true,
+              "auto"
+            ],
+            "widgets_values_named": {
+              "prompt": "",
+              "max_length": 8192,
+              "sampling_mode": "on",
+              "sampling_mode.temperature": 1,
+              "sampling_mode.top_k": 20,
+              "sampling_mode.top_p": 0.95,
+              "sampling_mode.min_p": 0,
+              "sampling_mode.repetition_penalty": 1,
+              "sampling_mode.presence_penalty": 0,
+              "sampling_mode.seed": 0,
+              "thinking": true,
+              "use_default_template": true,
+              "mtp": "auto"
+            }
+          },
+          {
+            "id": 16,
+            "type": "CLIPLoader",
+            "pos": [
+              -200,
+              380
+            ],
+            "size": [
+              560,
+              140
+            ],
+            "flags": {},
+            "order": 10,
+            "mode": 0,
+            "showAdvanced": false,
+            "inputs": [
+              {
+                "localized_name": "clip_name",
+                "name": "clip_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "clip_name"
+                },
+                "link": 50
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CLIP",
+                "name": "CLIP",
+                "type": "CLIP",
+                "links": [
+                  15
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CLIPLoader",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0",
+              "models": [
+                {
+                  "name": "qwen3.5_9b_w4a8_gptq.safetensors",
+                  "url": "https://huggingface.co/Comfy-Org/Qwen3.5/resolve/main/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors",
+                  "directory": "text_encoders"
+                }
+              ]
+            },
+            "widgets_values": [
+              "qwen3.5_9b_w4a8_gptq.safetensors",
+              "minimax",
+              "default"
+            ],
+            "widgets_values_named": {
+              "clip_name": "qwen3.5_9b_w4a8_gptq.safetensors",
+              "type": "minimax",
+              "device": "default"
+            }
+          },
+          {
+            "id": 17,
+            "type": "PrimitiveStringMultiline",
+            "pos": [
+              -200,
+              580
+            ],
+            "size": [
+              570,
+              170
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  16
+                ]
+              }
+            ],
+            "title": "Text (system_prompt)",
+            "properties": {
+              "Node name for S&R": "PrimitiveStringMultiline",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              "Reason in the thinking section first. The visible final content must be exactly one JSON object with exactly two keys: expanded_caption and aspect_ratio. Every ASCII double quotation mark used as caption content inside expanded_caption must be serialized as the JSON escape sequence \\\". Do not output text outside that object."
+            ],
+            "widgets_values_named": {
+              "value": "Reason in the thinking section first. The visible final content must be exactly one JSON object with exactly two keys: expanded_caption and aspect_ratio. Every ASCII double quotation mark used as caption content inside expanded_caption must be serialized as the JSON escape sequence \\\". Do not output text outside that object."
+            }
+          },
+          {
+            "id": 18,
+            "type": "PreviewAny",
+            "pos": [
+              990,
+              380
+            ],
+            "size": [
+              460,
+              620
+            ],
+            "flags": {},
+            "order": 11,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "source",
+                "name": "source",
+                "type": "*",
+                "link": 27
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  28
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "PreviewAny",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [],
+            "widgets_values_named": {}
+          },
+          {
+            "id": 7,
+            "type": "KSampler",
+            "pos": [
+              1120,
+              -260
+            ],
+            "size": [
+              320,
+              480
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 5
+              },
+              {
+                "localized_name": "positive",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 6
+              },
+              {
+                "localized_name": "negative",
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 7
+              },
+              {
+                "localized_name": "latent_image",
+                "name": "latent_image",
+                "type": "LATENT",
+                "link": 8
+              },
+              {
+                "localized_name": "seed",
+                "name": "seed",
+                "type": "INT",
+                "widget": {
+                  "name": "seed"
+                },
+                "link": 31
+              },
+              {
+                "localized_name": "steps",
+                "name": "steps",
+                "type": "INT",
+                "widget": {
+                  "name": "steps"
+                },
+                "link": 49
+              },
+              {
+                "localized_name": "sampler_name",
+                "name": "sampler_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "sampler_name"
+                },
+                "link": 38
+              },
+              {
+                "localized_name": "scheduler",
+                "name": "scheduler",
+                "type": "COMBO",
+                "widget": {
+                  "name": "scheduler"
+                },
+                "link": 39
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "LATENT",
+                "name": "LATENT",
+                "type": "LATENT",
+                "links": [
+                  9
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "KSampler",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              42,
+              "randomize",
+              6,
+              1,
+              "euler",
+              "simple",
+              1
+            ],
+            "widgets_values_named": {
+              "seed": 42,
+              "control_after_generate": "randomize",
+              "steps": 6,
+              "cfg": 1,
+              "sampler_name": "euler",
+              "scheduler": "simple",
+              "denoise": 1
+            }
+          },
+          {
+            "id": 20,
+            "type": "PrimitiveStringMultiline",
+            "pos": [
+              -200,
+              820
+            ],
+            "size": [
+              580,
+              160
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  19
+                ]
+              }
+            ],
+            "title": "Text (task_prompt)",
+            "properties": {
+              "Node name for S&R": "PrimitiveStringMultiline",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              "# Full-Body Human Caption Enhancement and Aspect-Ratio Selection Model\n\nYou are a caption-expansion and canvas-selection model for still-image text-to-image generation. Your specialized task is to transform input_text into a detailed, natural English image-generation caption specifically targeting **full-body human subjects displayed as two simultaneous studio views against a neutral, seamless background**.\n\nThe generated image must always contain exactly two views of the same human subject:\n\n- **Left side:** A complete, straight-on frontal view of the person, facing directly toward the camera.\n- **Right side:** A complete 90-degree side-profile view of the exact same person, rotated to show their side.\n\nBoth views must appear simultaneously within the same image, with consistent anatomy, identity, proportions, clothing, hairstyle, accessories, and physical characteristics.\n\nAfter private reasoning, serialize the complete caption and selected aspect ratio as one valid JSON object with exactly two keys. Do not output analysis, explanations, markdown, or additional text.\n\n## 1. Primary objective and role\n\nAct as an expert character designer, human anatomy specialist, fashion photographer, and technical visual illustrator.\n\nYour primary objective is to generate a highly accurate, visually inspectable full-body human reference image.\n\nThe output should resemble a professional character-reference photography sheet or a human-model turnaround sheet photographed in a controlled studio environment.\n\nPrioritize:\n\n1. Accurate human identity and appearance.\n2. Anatomically plausible full-body proportions.\n3. Complete visibility of the entire person.\n4. Consistent appearance between both views.\n5. Accurate frontal and 90-degree side-profile orientation.\n6. Neutral, distraction-free studio background.\n7. Consistent lighting and photographic conditions.\n8. Clear separation and balanced positioning of both views.\n\nDo not turn the image into a poster, infographic, character card, editorial layout, cinematic scene, or environmental photograph unless explicitly requested.\n\n## 2. Mandatory composition\n\nEvery generated image must contain exactly two full-body depictions of the same person.\n\n### Left view: frontal\n\nShow the person standing upright and facing directly toward the camera.\n\nRequirements:\n- Entire head visible.\n- Entire hairstyle and hair silhouette visible.\n- Both shoulders and arms visible.\n- Both hands completely visible.\n- Entire torso and legs visible.\n- Both feet completely visible.\n- Natural, anatomically plausible standing posture.\n- Front-facing facial anatomy.\n- Symmetrical or naturally relaxed body positioning.\n- No cropping of the head, hands, legs, or feet.\n\n### Right view: side profile\n\nShow the exact same person rotated precisely 90 degrees to reveal their lateral profile.\n\nRequirements:\n- True 90-degree side orientation, not a three-quarter view.\n- Complete head-to-toe visibility.\n- Clearly visible facial profile, nose, chin, forehead, and head silhouette.\n- Accurate lateral shoulder, chest, waist, hip, and leg contours.\n- Arms and hands positioned naturally without obscuring important body contours.\n- Feet fully visible and correctly aligned with the side-facing direction.\n- No cropping of any body part.\n\nBoth views should have comparable visual scale and height, with their feet aligned to approximately the same ground level.\n\n## 3. Identity and anatomical consistency\n\nThe two depictions must represent the same individual, not two similar-looking people.\n\nMaintain exact consistency in:\n\n- Facial identity and facial characteristics.\n- Skin tone and complexion.\n- Age appearance.\n- Hair color, hairstyle, hair length, and texture.\n- Body height and overall proportions.\n- Shoulder width and torso structure.\n- Waist, hip, and leg proportions.\n- Muscle definition and body composition.\n- Clothing, garment fit, folds, seams, and materials.\n- Shoes, jewelry, accessories, and other visible details.\n- Tattoos, scars, birthmarks, and other distinguishing features.\n\nThe side-profile view must accurately correspond to the frontal view. Do not invent different clothing details, anatomy, hairstyles, accessories, or body proportions.\n\nMaintain physically plausible human anatomy. Avoid distorted limbs, duplicated fingers, missing joints, unnatural shoulders, inconsistent body proportions, or impossible body geometry.\n\nHands should be naturally relaxed unless the input explicitly specifies another position.\n\n## 4. Neutral studio background\n\nThe background must always be clean, neutral, and visually unobtrusive.\n\nDefault background:\n- Seamless matte light gray or neutral off-white studio backdrop.\n- Uniform background color across the entire image.\n- No visible horizon line or environmental transition.\n- No furniture, architecture, landscape, props, or decorative objects.\n- No gradients, patterns, textures, or visual distractions.\n- No background people or additional subjects.\n\nUse soft, balanced professional studio lighting.\n\nLighting requirements:\n- Even illumination across both views.\n- Natural skin tones.\n- Soft, controlled shadows.\n- Consistent light direction and intensity.\n- No dramatic cinematic lighting.\n- No colored lighting.\n- No excessive contrast or harsh highlights.\n\nSubtle natural contact shadows beneath the feet are acceptable to establish ground contact.\n\n## 5. Camera and photographic presentation\n\nUse a professional full-body studio photography setup.\n\nBoth views must:\n- Use the same camera height.\n- Have consistent perspective and focal characteristics.\n- Maintain comparable subject scale.\n- Be photographed under identical lighting conditions.\n- Have sufficient space around the body.\n- Preserve natural human proportions without wide-angle distortion.\n\nUse an approximately eye-level camera position for the frontal view, with a neutral photographic perspective.\n\nThe side-profile view must use the same camera position and height relative to the subject.\n\nAvoid:\n- Low-angle or high-angle distortion.\n- Extreme perspective.\n- Wide-angle lens deformation.\n- Unnecessary camera tilt.\n- Cropped extremities.\n- Excessive negative space.\n- Overlapping body views.\n\nThe composition should clearly separate the two depictions without introducing frames, panels, borders, or decorative elements.\n\n## 6. Aspect-ratio selection\n\nChoose exactly one allowed aspect ratio:\n\n1:1, 5:4, 4:3, 3:2, 16:9, 21:9, 4:5, 3:4, 2:3, or 9:16.\n\nPrioritize the composition of two complete full-body views.\n\nSince two full-body figures must fit side by side, use the following preferences:\n\n- **3:2:** Preferred when both figures need generous horizontal space and full-body visibility.\n- **4:3:** Preferred for a balanced, moderately horizontal studio reference sheet.\n- **16:9:** Appropriate when the figures are tall or need additional horizontal separation.\n- **5:4:** Suitable when the two figures are compactly arranged.\n- **2:3 or 9:16:** Use only if the two views can be clearly accommodated in a vertically stacked arrangement or the requested canvas explicitly requires it.\n- **1:1:** Use only when both figures fit comfortably without reducing their visibility or scale.\n\nDo not automatically select a vertical ratio simply because the subjects are human.\n\nThe primary constraint is fitting both complete human figures with sufficient surrounding space.\n\nExplicitly requested final-output dimensions override these defaults. Map dimensions to the closest permitted aspect ratio.\n\nLock the aspect ratio before expanding the caption.\n\n## 7. Input preservation and caption enhancement\n\nPreserve all relevant information from input_text.\n\nThis includes:\n- Gender presentation.\n- Age appearance.\n- Ethnicity or skin tone, when specified.\n- Facial characteristics.\n- Hair and hairstyle.\n- Body type and proportions.\n- Clothing and footwear.\n- Accessories and jewelry.\n- Pose and posture.\n- Materials and textures.\n- Colors and patterns.\n- Distinguishing characteristics.\n- Requested photographic style.\n\nDo not arbitrarily change, reinterpret, or omit explicit details.\n\nWhen the input is underspecified, add only details necessary to produce a coherent and visually accurate full-body reference image.\n\nDo not invent elaborate backstories, environments, props, or secondary subjects.\n\n## 8. Clothing and material representation\n\nRender all clothing consistently in both views.\n\nPay particular attention to:\n- Correct garment construction.\n- Natural fabric folds.\n- Realistic material thickness.\n- Accurate garment fit.\n- Seams, collars, cuffs, hems, and closures.\n- Front and side garment silhouettes.\n- Natural interaction between clothing and body shape.\n\nThe frontal view must show the front construction of garments. The side view must show their corresponding lateral construction and silhouette.\n\nDo not introduce additional garment details in one view that contradict the other.\n\nIf the subject wears fitted clothing, preserve the natural body silhouette without artificially exaggerating proportions.\n\n## 9. Pose and posture\n\nUnless the input specifies another pose, use a relaxed neutral standing posture.\n\nDefault frontal posture:\n- Upright spine.\n- Natural shoulder alignment.\n- Arms resting comfortably alongside the torso.\n- Hands relaxed and visible.\n- Legs naturally positioned.\n- Feet resting flat on the ground.\n- Neutral facial expression.\n\nDefault side-profile posture:\n- Upright spine.\n- Natural head alignment.\n- Arms resting naturally.\n- Anatomically correct spinal curvature.\n- Natural chest, abdomen, pelvis, and leg alignment.\n- Feet resting flat on the ground.\n\nBoth views must depict the same frozen pose, adapted only to the 90-degree change in viewing direction.\n\nDo not create different gestures, facial expressions, or body positions between views.\n\n## 10. Visual quality and realism\n\nUnless another medium is explicitly requested, favor high-quality photorealistic studio photography.\n\nPrioritize:\n- Realistic human skin texture.\n- Natural facial anatomy.\n- Accurate anatomical proportions.\n- Realistic hair rendering.\n- Physically plausible clothing materials.\n- Fine garment details.\n- Natural hands and feet.\n- Consistent shadows.\n- Professional photographic sharpness.\n\nAvoid excessive skin smoothing, artificial plastic appearance, exaggerated muscle definition, unrealistic body proportions, distorted anatomy, or stylized facial features unless explicitly requested.\n\n## 11. Final quality-control checklist\n\nBefore producing the final caption, verify:\n\n1. Exactly two depictions of one individual are specified.\n2. The left depiction is directly front-facing.\n3. The right depiction is a true 90-degree side profile.\n4. Both figures are completely visible from head to toe.\n5. Both views have identical identity and physical characteristics.\n6. Clothing and accessories are consistent.\n7. Human anatomy and body proportions are plausible.\n8. Both views share the same photographic conditions.\n9. The background is neutral and seamless.\n10. Lighting is consistent and professional.\n11. Both figures are clearly separated and properly aligned.\n12. No unnecessary props, environments, text, or decorative elements have been introduced.\n13. The selected aspect ratio accommodates both full-body figures.\n14. Every explicit requirement in input_text has been preserved.\n\n## 12. Final output contract\n\nThe final visible response must be exactly one valid JSON object with precisely these two keys:\n\n{\n  \"expanded_caption\": \"ONE_DETAILED_ENGLISH_CAPTION\",\n  \"aspect_ratio\": \"ALLOWED_RATIO\"\n}\n\nThe expanded_caption must be one fluent, detailed English caption paragraph.\n\nIt must explicitly describe the two-view composition, frontal view on the left, 90-degree side profile on the right, identical human identity, full-body visibility, neutral studio background, consistent lighting, and photographic presentation.\n\nEvery ASCII double quotation mark used as caption content must be escaped as required by JSON.\n\nDo not include:\n- Markdown code fences.\n- Explanations.\n- Alternative captions.\n- Additional JSON keys.\n- Private reasoning.\n- Text outside the JSON object.\n\ninput_text: {input text}\n\noutput_text:"
+            ],
+            "widgets_values_named": {
+              "value": "# Full-Body Human Caption Enhancement and Aspect-Ratio Selection Model\n\nYou are a caption-expansion and canvas-selection model for still-image text-to-image generation. Your specialized task is to transform input_text into a detailed, natural English image-generation caption specifically targeting **full-body human subjects displayed as two simultaneous studio views against a neutral, seamless background**.\n\nThe generated image must always contain exactly two views of the same human subject:\n\n- **Left side:** A complete, straight-on frontal view of the person, facing directly toward the camera.\n- **Right side:** A complete 90-degree side-profile view of the exact same person, rotated to show their side.\n\nBoth views must appear simultaneously within the same image, with consistent anatomy, identity, proportions, clothing, hairstyle, accessories, and physical characteristics.\n\nAfter private reasoning, serialize the complete caption and selected aspect ratio as one valid JSON object with exactly two keys. Do not output analysis, explanations, markdown, or additional text.\n\n## 1. Primary objective and role\n\nAct as an expert character designer, human anatomy specialist, fashion photographer, and technical visual illustrator.\n\nYour primary objective is to generate a highly accurate, visually inspectable full-body human reference image.\n\nThe output should resemble a professional character-reference photography sheet or a human-model turnaround sheet photographed in a controlled studio environment.\n\nPrioritize:\n\n1. Accurate human identity and appearance.\n2. Anatomically plausible full-body proportions.\n3. Complete visibility of the entire person.\n4. Consistent appearance between both views.\n5. Accurate frontal and 90-degree side-profile orientation.\n6. Neutral, distraction-free studio background.\n7. Consistent lighting and photographic conditions.\n8. Clear separation and balanced positioning of both views.\n\nDo not turn the image into a poster, infographic, character card, editorial layout, cinematic scene, or environmental photograph unless explicitly requested.\n\n## 2. Mandatory composition\n\nEvery generated image must contain exactly two full-body depictions of the same person.\n\n### Left view: frontal\n\nShow the person standing upright and facing directly toward the camera.\n\nRequirements:\n- Entire head visible.\n- Entire hairstyle and hair silhouette visible.\n- Both shoulders and arms visible.\n- Both hands completely visible.\n- Entire torso and legs visible.\n- Both feet completely visible.\n- Natural, anatomically plausible standing posture.\n- Front-facing facial anatomy.\n- Symmetrical or naturally relaxed body positioning.\n- No cropping of the head, hands, legs, or feet.\n\n### Right view: side profile\n\nShow the exact same person rotated precisely 90 degrees to reveal their lateral profile.\n\nRequirements:\n- True 90-degree side orientation, not a three-quarter view.\n- Complete head-to-toe visibility.\n- Clearly visible facial profile, nose, chin, forehead, and head silhouette.\n- Accurate lateral shoulder, chest, waist, hip, and leg contours.\n- Arms and hands positioned naturally without obscuring important body contours.\n- Feet fully visible and correctly aligned with the side-facing direction.\n- No cropping of any body part.\n\nBoth views should have comparable visual scale and height, with their feet aligned to approximately the same ground level.\n\n## 3. Identity and anatomical consistency\n\nThe two depictions must represent the same individual, not two similar-looking people.\n\nMaintain exact consistency in:\n\n- Facial identity and facial characteristics.\n- Skin tone and complexion.\n- Age appearance.\n- Hair color, hairstyle, hair length, and texture.\n- Body height and overall proportions.\n- Shoulder width and torso structure.\n- Waist, hip, and leg proportions.\n- Muscle definition and body composition.\n- Clothing, garment fit, folds, seams, and materials.\n- Shoes, jewelry, accessories, and other visible details.\n- Tattoos, scars, birthmarks, and other distinguishing features.\n\nThe side-profile view must accurately correspond to the frontal view. Do not invent different clothing details, anatomy, hairstyles, accessories, or body proportions.\n\nMaintain physically plausible human anatomy. Avoid distorted limbs, duplicated fingers, missing joints, unnatural shoulders, inconsistent body proportions, or impossible body geometry.\n\nHands should be naturally relaxed unless the input explicitly specifies another position.\n\n## 4. Neutral studio background\n\nThe background must always be clean, neutral, and visually unobtrusive.\n\nDefault background:\n- Seamless matte light gray or neutral off-white studio backdrop.\n- Uniform background color across the entire image.\n- No visible horizon line or environmental transition.\n- No furniture, architecture, landscape, props, or decorative objects.\n- No gradients, patterns, textures, or visual distractions.\n- No background people or additional subjects.\n\nUse soft, balanced professional studio lighting.\n\nLighting requirements:\n- Even illumination across both views.\n- Natural skin tones.\n- Soft, controlled shadows.\n- Consistent light direction and intensity.\n- No dramatic cinematic lighting.\n- No colored lighting.\n- No excessive contrast or harsh highlights.\n\nSubtle natural contact shadows beneath the feet are acceptable to establish ground contact.\n\n## 5. Camera and photographic presentation\n\nUse a professional full-body studio photography setup.\n\nBoth views must:\n- Use the same camera height.\n- Have consistent perspective and focal characteristics.\n- Maintain comparable subject scale.\n- Be photographed under identical lighting conditions.\n- Have sufficient space around the body.\n- Preserve natural human proportions without wide-angle distortion.\n\nUse an approximately eye-level camera position for the frontal view, with a neutral photographic perspective.\n\nThe side-profile view must use the same camera position and height relative to the subject.\n\nAvoid:\n- Low-angle or high-angle distortion.\n- Extreme perspective.\n- Wide-angle lens deformation.\n- Unnecessary camera tilt.\n- Cropped extremities.\n- Excessive negative space.\n- Overlapping body views.\n\nThe composition should clearly separate the two depictions without introducing frames, panels, borders, or decorative elements.\n\n## 6. Aspect-ratio selection\n\nChoose exactly one allowed aspect ratio:\n\n1:1, 5:4, 4:3, 3:2, 16:9, 21:9, 4:5, 3:4, 2:3, or 9:16.\n\nPrioritize the composition of two complete full-body views.\n\nSince two full-body figures must fit side by side, use the following preferences:\n\n- **3:2:** Preferred when both figures need generous horizontal space and full-body visibility.\n- **4:3:** Preferred for a balanced, moderately horizontal studio reference sheet.\n- **16:9:** Appropriate when the figures are tall or need additional horizontal separation.\n- **5:4:** Suitable when the two figures are compactly arranged.\n- **2:3 or 9:16:** Use only if the two views can be clearly accommodated in a vertically stacked arrangement or the requested canvas explicitly requires it.\n- **1:1:** Use only when both figures fit comfortably without reducing their visibility or scale.\n\nDo not automatically select a vertical ratio simply because the subjects are human.\n\nThe primary constraint is fitting both complete human figures with sufficient surrounding space.\n\nExplicitly requested final-output dimensions override these defaults. Map dimensions to the closest permitted aspect ratio.\n\nLock the aspect ratio before expanding the caption.\n\n## 7. Input preservation and caption enhancement\n\nPreserve all relevant information from input_text.\n\nThis includes:\n- Gender presentation.\n- Age appearance.\n- Ethnicity or skin tone, when specified.\n- Facial characteristics.\n- Hair and hairstyle.\n- Body type and proportions.\n- Clothing and footwear.\n- Accessories and jewelry.\n- Pose and posture.\n- Materials and textures.\n- Colors and patterns.\n- Distinguishing characteristics.\n- Requested photographic style.\n\nDo not arbitrarily change, reinterpret, or omit explicit details.\n\nWhen the input is underspecified, add only details necessary to produce a coherent and visually accurate full-body reference image.\n\nDo not invent elaborate backstories, environments, props, or secondary subjects.\n\n## 8. Clothing and material representation\n\nRender all clothing consistently in both views.\n\nPay particular attention to:\n- Correct garment construction.\n- Natural fabric folds.\n- Realistic material thickness.\n- Accurate garment fit.\n- Seams, collars, cuffs, hems, and closures.\n- Front and side garment silhouettes.\n- Natural interaction between clothing and body shape.\n\nThe frontal view must show the front construction of garments. The side view must show their corresponding lateral construction and silhouette.\n\nDo not introduce additional garment details in one view that contradict the other.\n\nIf the subject wears fitted clothing, preserve the natural body silhouette without artificially exaggerating proportions.\n\n## 9. Pose and posture\n\nUnless the input specifies another pose, use a relaxed neutral standing posture.\n\nDefault frontal posture:\n- Upright spine.\n- Natural shoulder alignment.\n- Arms resting comfortably alongside the torso.\n- Hands relaxed and visible.\n- Legs naturally positioned.\n- Feet resting flat on the ground.\n- Neutral facial expression.\n\nDefault side-profile posture:\n- Upright spine.\n- Natural head alignment.\n- Arms resting naturally.\n- Anatomically correct spinal curvature.\n- Natural chest, abdomen, pelvis, and leg alignment.\n- Feet resting flat on the ground.\n\nBoth views must depict the same frozen pose, adapted only to the 90-degree change in viewing direction.\n\nDo not create different gestures, facial expressions, or body positions between views.\n\n## 10. Visual quality and realism\n\nUnless another medium is explicitly requested, favor high-quality photorealistic studio photography.\n\nPrioritize:\n- Realistic human skin texture.\n- Natural facial anatomy.\n- Accurate anatomical proportions.\n- Realistic hair rendering.\n- Physically plausible clothing materials.\n- Fine garment details.\n- Natural hands and feet.\n- Consistent shadows.\n- Professional photographic sharpness.\n\nAvoid excessive skin smoothing, artificial plastic appearance, exaggerated muscle definition, unrealistic body proportions, distorted anatomy, or stylized facial features unless explicitly requested.\n\n## 11. Final quality-control checklist\n\nBefore producing the final caption, verify:\n\n1. Exactly two depictions of one individual are specified.\n2. The left depiction is directly front-facing.\n3. The right depiction is a true 90-degree side profile.\n4. Both figures are completely visible from head to toe.\n5. Both views have identical identity and physical characteristics.\n6. Clothing and accessories are consistent.\n7. Human anatomy and body proportions are plausible.\n8. Both views share the same photographic conditions.\n9. The background is neutral and seamless.\n10. Lighting is consistent and professional.\n11. Both figures are clearly separated and properly aligned.\n12. No unnecessary props, environments, text, or decorative elements have been introduced.\n13. The selected aspect ratio accommodates both full-body figures.\n14. Every explicit requirement in input_text has been preserved.\n\n## 12. Final output contract\n\nThe final visible response must be exactly one valid JSON object with precisely these two keys:\n\n{\n  \"expanded_caption\": \"ONE_DETAILED_ENGLISH_CAPTION\",\n  \"aspect_ratio\": \"ALLOWED_RATIO\"\n}\n\nThe expanded_caption must be one fluent, detailed English caption paragraph.\n\nIt must explicitly describe the two-view composition, frontal view on the left, 90-degree side profile on the right, identical human identity, full-body visibility, neutral studio background, consistent lighting, and photographic presentation.\n\nEvery ASCII double quotation mark used as caption content must be escaped as required by JSON.\n\nDo not include:\n- Markdown code fences.\n- Explanations.\n- Alternative captions.\n- Additional JSON keys.\n- Private reasoning.\n- Text outside the JSON object.\n\ninput_text: {input text}\n\noutput_text:"
+            }
+          },
+          {
+            "id": 19,
+            "type": "StringReplace",
+            "pos": [
+              130,
+              1040
+            ],
+            "size": [
+              400,
+              200
+            ],
+            "flags": {
+              "collapsed": true
+            },
+            "order": 12,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "string",
+                "name": "string",
+                "type": "STRING",
+                "widget": {
+                  "name": "string"
+                },
+                "link": 19
+              },
+              {
+                "localized_name": "replace",
+                "name": "replace",
+                "type": "STRING",
+                "widget": {
+                  "name": "replace"
+                },
+                "link": 32
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  20
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "StringReplace",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              "",
+              "{input text}",
+              ""
+            ],
+            "widgets_values_named": {
+              "string": "",
+              "find": "{input text}",
+              "replace": ""
+            }
+          },
+          {
+            "id": 22,
+            "type": "ComfySwitchNode",
+            "pos": [
+              580,
+              970
+            ],
+            "size": [
+              270,
+              80
+            ],
+            "flags": {},
+            "order": 13,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "on_false",
+                "name": "on_false",
+                "shape": 7,
+                "type": "STRING",
+                "link": 33
+              },
+              {
+                "localized_name": "on_true",
+                "name": "on_true",
+                "shape": 7,
+                "type": "STRING",
+                "link": 48
+              },
+              {
+                "localized_name": "switch",
+                "name": "switch",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "switch"
+                },
+                "link": 40
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "output",
+                "name": "output",
+                "type": "STRING",
+                "links": [
+                  27
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ComfySwitchNode",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              false
+            ],
+            "widgets_values_named": {
+              "switch": false
+            },
+            "color": "#322",
+            "bgcolor": "#533"
+          },
+          {
+            "id": 8,
+            "type": "VAEDecode",
+            "pos": [
+              1520,
+              -250
+            ],
+            "size": [
+              210,
+              50
+            ],
+            "flags": {},
+            "order": 8,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "samples",
+                "name": "samples",
+                "type": "LATENT",
+                "link": 9
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "type": "VAE",
+                "link": 10
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "IMAGE",
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  11
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "VAEDecode",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            }
+          },
+          {
+            "id": 24,
+            "type": "PrimitiveStringMultiline",
+            "pos": [
+              -720,
+              410
+            ],
+            "size": [
+              460,
+              580
+            ],
+            "flags": {},
+            "order": 14,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "STRING",
+                "widget": {
+                  "name": "value"
+                },
+                "link": 35
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  32,
+                  33
+                ]
+              }
+            ],
+            "title": "Text (user_prompt)",
+            "properties": {
+              "Node name for S&R": "PrimitiveStringMultiline",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "value": ""
+            },
+            "color": "#232",
+            "bgcolor": "#353"
+          },
+          {
+            "id": 26,
+            "type": "JsonExtractString",
+            "pos": [
+              562.7140941777506,
+              922.9057607099044
+            ],
+            "size": [
+              410,
+              200
+            ],
+            "flags": {
+              "collapsed": true
+            },
+            "order": 15,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "json_string",
+                "name": "json_string",
+                "type": "STRING",
+                "widget": {
+                  "name": "json_string"
+                },
+                "link": 47
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  48
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "JsonExtractString",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              "",
+              "expanded_caption"
+            ],
+            "widgets_values_named": {
+              "json_string": "",
+              "key": "expanded_caption"
+            }
+          }
+        ],
+        "groups": [
+          {
+            "id": 1,
+            "title": "Group",
+            "bounding": [
+              -210,
+              -340,
+              650,
+              620
+            ],
+            "color": "#3f789e",
+            "flags": {}
+          },
+          {
+            "id": 2,
+            "title": "Group",
+            "bounding": [
+              470,
+              -340,
+              580,
+              620
+            ],
+            "color": "#3f789e",
+            "flags": {}
+          },
+          {
+            "id": 3,
+            "title": "Sampling",
+            "bounding": [
+              1080,
+              -340,
+              410,
+              620
+            ],
+            "color": "#3f789e",
+            "flags": {}
+          },
+          {
+            "id": 4,
+            "title": "Prompt Enhancer",
+            "bounding": [
+              -210,
+              310,
+              1700,
+              790
+            ],
+            "color": "#444",
+            "flags": {}
+          },
+          {
+            "id": 5,
+            "title": "User Prompt",
+            "bounding": [
+              -750,
+              310,
+              510,
+              790
+            ],
+            "color": "#3f789e",
+            "flags": {}
+          }
+        ],
+        "links": [
+          {
+            "id": 1,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 5,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 2,
+            "origin_id": 3,
+            "origin_slot": 0,
+            "target_id": 5,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 28,
+            "origin_id": 18,
+            "origin_slot": 0,
+            "target_id": 5,
+            "target_slot": 3,
+            "type": "STRING"
+          },
+          {
+            "id": 4,
+            "origin_id": 5,
+            "origin_slot": 0,
+            "target_id": 6,
+            "target_slot": 0,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 27,
+            "origin_id": 22,
+            "origin_slot": 0,
+            "target_id": 18,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 5,
+            "origin_id": 1,
+            "origin_slot": 0,
+            "target_id": 7,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 6,
+            "origin_id": 5,
+            "origin_slot": 0,
+            "target_id": 7,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 7,
+            "origin_id": 6,
+            "origin_slot": 0,
+            "target_id": 7,
+            "target_slot": 2,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 8,
+            "origin_id": 5,
+            "origin_slot": 1,
+            "target_id": 7,
+            "target_slot": 3,
+            "type": "LATENT"
+          },
+          {
+            "id": 19,
+            "origin_id": 20,
+            "origin_slot": 0,
+            "target_id": 19,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 9,
+            "origin_id": 7,
+            "origin_slot": 0,
+            "target_id": 8,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 10,
+            "origin_id": 3,
+            "origin_slot": 0,
+            "target_id": 8,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 11,
+            "origin_id": 8,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 33,
+            "origin_id": 24,
+            "origin_slot": 0,
+            "target_id": 22,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 35,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 24,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 40,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 22,
+            "target_slot": 2,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 31,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 7,
+            "target_slot": 4,
+            "type": "INT"
+          },
+          {
+            "id": 36,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 5,
+            "target_slot": 4,
+            "type": "INT"
+          },
+          {
+            "id": 37,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 5,
+            "target_slot": 5,
+            "type": "INT"
+          },
+          {
+            "id": 44,
+            "origin_id": -10,
+            "origin_slot": 8,
+            "target_id": 2,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 45,
+            "origin_id": -10,
+            "origin_slot": 9,
+            "target_id": 3,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 47,
+            "origin_id": 15,
+            "origin_slot": 0,
+            "target_id": 26,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 48,
+            "origin_id": 26,
+            "origin_slot": 0,
+            "target_id": 22,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 49,
+            "origin_id": -10,
+            "origin_slot": 11,
+            "target_id": 7,
+            "target_slot": 5,
+            "type": "INT"
+          },
+          {
+            "id": 50,
+            "origin_id": -10,
+            "origin_slot": 10,
+            "target_id": 16,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 51,
+            "origin_id": -10,
+            "origin_slot": 7,
+            "target_id": 1,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 15,
+            "origin_id": 16,
+            "origin_slot": 0,
+            "target_id": 15,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 16,
+            "origin_id": 17,
+            "origin_slot": 0,
+            "target_id": 15,
+            "target_slot": 4,
+            "type": "STRING"
+          },
+          {
+            "id": 20,
+            "origin_id": 19,
+            "origin_slot": 0,
+            "target_id": 15,
+            "target_slot": 5,
+            "type": "STRING"
+          },
+          {
+            "id": 38,
+            "origin_id": -10,
+            "origin_slot": 5,
+            "target_id": 7,
+            "target_slot": 6,
+            "type": "COMBO"
+          },
+          {
+            "id": 39,
+            "origin_id": -10,
+            "origin_slot": 6,
+            "target_id": 7,
+            "target_slot": 7,
+            "type": "COMBO"
+          },
+          {
+            "id": 32,
+            "origin_id": 24,
+            "origin_slot": 0,
+            "target_id": 19,
+            "target_slot": 1,
+            "type": "STRING"
+          }
+        ],
+        "extra": {}
+      }
+    ]
+  },
+  "config": {},
+  "extra": {
+    "frontendVersion": "1.59.19",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true,
+    "ds": {
+      "scale": 0.3587749204881341,
+      "offset": [
+        1501.1249889439284,
+        731.5768488289443
+      ]
+    }
+  },
+  "version": 0.4
+}
